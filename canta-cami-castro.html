@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canta Cami Castro | Clases de Música Online</title>
+<meta name="description" content="Aprende piano, guitarra, ukelele, canto y estimulación musical para bebés desde casa con Canta Cami Castro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════ VARIABLES ══════════════ */
+:root {
+  --cp: #1a1a2e;
+  --cs: #16213e;
+  --ca: #e8a838;
+  --ca2: #c75f3e;
+  --cw: #f5e6c8;
+  --cl: #fdfaf4;
+  --ct: #2d2d2d;
+  --cm: #6b6b6b;
+  --fd: 'Playfair Display', Georgia, serif;
+  --fb: 'DM Sans', sans-serif;
+  --r: 12px;
+  --sh: 0 8px 40px rgba(0,0,0,.10);
+  --shh: 0 16px 56px rgba(0,0,0,.16);
+  --tr: all .3s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--fb); color: var(--ct); background: var(--cl); overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+h1,h2,h3,h4 { font-family: var(--fd); line-height: 1.2; }
+h1 { font-size: clamp(2.4rem,6vw,4.5rem); }
+h2 { font-size: clamp(1.8rem,4vw,3rem); }
+h3 { font-size: clamp(1.2rem,2.5vw,1.6rem); }
+p { line-height: 1.75; color: var(--cm); }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem,4vw,3rem); }
+.section { padding: clamp(4rem,8vw,8rem) 0; }
+.section-title { text-align: center; margin-bottom: 1rem; }
+.section-subtitle { text-align: center; max-width: 640px; margin: 0 auto 3.5rem; font-size: 1.1rem; }
+.tag { display: inline-block; background: var(--cw); color: var(--ca2); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: .35rem 1rem; border-radius: 50px; margin-bottom: 1rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 2.2rem; border-radius: 50px; font-family: var(--fb); font-size: .95rem; font-weight: 600; cursor: pointer; border: none; transition: var(--tr); text-decoration: none; }
+.btn-primary { background: var(--ca); color: var(--cp); }
+.btn-primary:hover { background: #d4952e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,168,56,.4); }
+.btn-secondary { background: transparent; color: white; border: 2px solid rgba(255,255,255,.6); }
+.btn-secondary:hover { background: rgba(255,255,255,.15); border-color: white; }
+.btn-outline { background: transparent; color: var(--cp); border: 2px solid var(--cp); }
+.btn-outline:hover { background: var(--cp); color: white; }
+
+/* NAVBAR */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 1.2rem 0; transition: var(--tr); }
+.navbar.scrolled { background: rgba(26,26,46,.96); backdrop-filter: blur(12px); padding: .8rem 0; box-shadow: 0 4px 24px rgba(0,0,0,.2); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: var(--fd); font-size: 1.5rem; color: white; font-style: italic; }
+.nav-logo span { color: var(--ca); font-style: normal; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: rgba(255,255,255,.85); font-size: .92rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--ca); }
+.nav-cta { background: var(--ca) !important; color: var(--cp) !important; padding: .55rem 1.4rem; border-radius: 50px; font-weight: 600 !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 2px; background: white; transition: var(--tr); border-radius: 2px; }
+.mobile-menu { display: none; position: fixed; inset: 0; z-index: 950; background: var(--cp); transform: translateX(100%); transition: transform .3s ease; padding: 5rem 2rem 2rem; }
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a { display: block; color: white; font-size: 1.4rem; font-family: var(--fd); padding: .75rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; background: var(--cp); position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(232,168,56,.12) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(199,95,62,.10) 0%, transparent 50%); }
+.hero-pattern { position: absolute; inset: 0; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='40' font-size='32' fill='white'%3E♪%3C/text%3E%3C/svg%3E"); background-size: 80px; }
+.hero-img-wrap { position: absolute; right: -2%; top: 0; bottom: 0; width: 46%; display: none; }
+.hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: .35; mix-blend-mode: luminosity; }
+.hero-content { position: relative; z-index: 2; max-width: 720px; }
+.hero-tag { display: inline-flex; align-items: center; gap: .5rem; background: rgba(232,168,56,.15); border: 1px solid rgba(232,168,56,.3); color: var(--ca); padding: .4rem 1rem; border-radius: 50px; font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.hero h1 { color: white; margin-bottom: 1.5rem; }
+.hero h1 em { color: var(--ca); font-style: normal; }
+.hero-desc { font-size: 1.15rem; color: rgba(255,255,255,.7); max-width: 520px; margin-bottom: 2.5rem; line-height: 1.8; }
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,.1); flex-wrap: wrap; }
+.hero-stat-num { font-family: var(--fd); font-size: 2rem; color: var(--ca); display: block; }
+.hero-stat-label { font-size: .82rem; color: rgba(255,255,255,.5); }
+.hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5rem; color: rgba(255,255,255,.4); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; animation: bounce 2s infinite; }
+.hero-scroll::after { content: ''; display: block; width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent); }
+
+/* ABOUT */
+.about { background: white; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-img-wrap { position: relative; }
+.about-img-wrap img { border-radius: var(--r); width: 100%; height: 480px; object-fit: cover; }
+.about-img-accent { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--ca); color: var(--cp); padding: 1.5rem; border-radius: var(--r); font-family: var(--fd); font-size: 1rem; text-align: center; font-weight: 700; line-height: 1.3; max-width: 160px; box-shadow: var(--sh); }
+.about-img-accent span { display: block; font-size: 2.5rem; }
+.about-values { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.about-value { display: flex; gap: .75rem; align-items: flex-start; }
+.about-value-icon { width: 40px; height: 40px; background: var(--cw); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.about-value-text strong { display: block; font-size: .9rem; margin-bottom: .2rem; }
+.about-value-text span { font-size: .83rem; color: var(--cm); }
+
+/* CLASSES */
+.classes { background: var(--cl); }
+.classes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: 1.5rem; }
+.class-card { background: white; border-radius: calc(var(--r)*1.5); overflow: hidden; transition: var(--tr); box-shadow: 0 2px 16px rgba(0,0,0,.06); border: 1px solid rgba(0,0,0,.05); }
+.class-card:hover { transform: translateY(-6px); box-shadow: var(--shh); }
+.class-card-img { height: 200px; position: relative; overflow: hidden; }
+.class-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.class-card:hover .class-card-img img { transform: scale(1.05); }
+.class-card-emoji { position: absolute; top: 1rem; left: 1rem; width: 48px; height: 48px; background: rgba(255,255,255,.95); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.class-card-badge { position: absolute; top: 1rem; right: 1rem; background: var(--ca); color: var(--cp); font-size: .72rem; font-weight: 700; padding: .3rem .7rem; border-radius: 50px; text-transform: uppercase; letter-spacing: .06em; }
+.class-card-body { padding: 1.5rem; }
+.class-card-body h3 { margin-bottom: .5rem; }
+.class-card-age { font-size: .8rem; color: var(--ca2); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .6rem; }
+.class-card-body p { font-size: .92rem; margin-bottom: 1.2rem; }
+.class-benefits { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }
+.class-benefit { font-size: .78rem; background: var(--cw); color: var(--ca2); padding: .25rem .7rem; border-radius: 50px; font-weight: 500; }
+.class-card-link { font-size: .88rem; color: var(--cp); font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
+.class-card-link:hover { gap: .7rem; color: var(--ca2); }
+
+/* METHOD */
+.method { background: var(--cp); color: white; }
+.method h2 { color: white; }
+.method .section-subtitle { color: rgba(255,255,255,.65); }
+.method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
+.method-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); border-radius: var(--r); padding: 2rem; transition: var(--tr); }
+.method-card:hover { background: rgba(255,255,255,.08); transform: translateY(-4px); }
+.method-num { font-family: var(--fd); font-size: 3rem; color: rgba(232,168,56,.25); font-weight: 700; line-height: 1; margin-bottom: 1rem; }
+.method-card h3 { color: white; font-size: 1.1rem; margin-bottom: .75rem; }
+.method-card p { color: rgba(255,255,255,.6); font-size: .9rem; }
+.method-benefits { margin-top: 4rem; background: rgba(232,168,56,.08); border: 1px solid rgba(232,168,56,.2); border-radius: var(--r); padding: 2.5rem; }
+.method-benefits-title { color: var(--ca); font-family: var(--fd); font-size: 1.3rem; margin-bottom: 1.5rem; text-align: center; }
+.benefits-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; }
+.benefit-item { display: flex; align-items: flex-start; gap: .75rem; }
+.benefit-check { color: var(--ca); font-size: 1.1rem; flex-shrink: 0; margin-top: .1rem; }
+.benefit-item span { color: rgba(255,255,255,.75); font-size: .92rem; }
+
+/* TESTIMONIALS */
+.testimonials { background: white; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.5rem; }
+.testimonial-card { background: var(--cl); border-radius: var(--r); padding: 2rem; border: 1px solid rgba(0,0,0,.06); transition: var(--tr); }
+.testimonial-card:hover { box-shadow: var(--sh); transform: translateY(-4px); }
+.testimonial-quote { font-size: 3rem; color: var(--ca); line-height: 1; margin-bottom: 1rem; font-family: Georgia, serif; }
+.testimonial-text { font-size: .95rem; color: var(--ct); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: .75rem; }
+.testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--ca); color: var(--cp); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; flex-shrink: 0; }
+.testimonial-name { font-weight: 600; font-size: .9rem; }
+.testimonial-role { font-size: .8rem; color: var(--cm); }
+.testimonial-stars { color: var(--ca); font-size: .85rem; margin-top: .25rem; }
+
+/* GALLERY */
+.gallery { background: var(--cl); }
+.gallery-tabs { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.gallery-tab { padding: .55rem 1.4rem; border-radius: 50px; font-size: .88rem; font-weight: 500; cursor: pointer; border: 2px solid var(--cp); color: var(--cp); background: transparent; transition: var(--tr); }
+.gallery-tab.active, .gallery-tab:hover { background: var(--cp); color: white; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1rem; }
+.gallery-item { border-radius: var(--r); overflow: hidden; aspect-ratio: 4/3; position: relative; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item-overlay { position: absolute; inset: 0; background: rgba(26,26,46,.5); opacity: 0; transition: opacity .3s; display: flex; align-items: center; justify-content: center; }
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.gallery-video { border-radius: var(--r); overflow: hidden; aspect-ratio: 16/9; }
+.gallery-video iframe { width: 100%; height: 100%; border: none; }
+
+/* PRICING */
+.pricing { background: white; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; max-width: 960px; margin: 0 auto; }
+.pricing-card { border-radius: calc(var(--r)*1.3); padding: 2.5rem; border: 2px solid rgba(0,0,0,.08); position: relative; transition: var(--tr); text-align: center; background: var(--cl); }
+.pricing-card:hover { box-shadow: var(--shh); transform: translateY(-5px); }
+.pricing-card.featured { background: var(--cp); border-color: var(--ca); }
+.pricing-badge { position: absolute; top: -.75rem; left: 50%; transform: translateX(-50%); background: var(--ca); color: var(--cp); font-size: .75rem; font-weight: 700; padding: .3rem 1rem; border-radius: 50px; white-space: nowrap; text-transform: uppercase; letter-spacing: .08em; }
+.pricing-name { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--cm); margin-bottom: .5rem; }
+.pricing-card.featured .pricing-name { color: rgba(255,255,255,.6); }
+.pricing-price { font-family: var(--fd); font-size: 3rem; font-weight: 700; color: var(--cp); line-height: 1; }
+.pricing-card.featured .pricing-price { color: var(--ca); }
+.pricing-currency { font-size: 1.2rem; vertical-align: super; font-family: var(--fb); }
+.pricing-period { font-size: .85rem; color: var(--cm); margin-bottom: 2rem; }
+.pricing-card.featured .pricing-period { color: rgba(255,255,255,.5); }
+.pricing-features { text-align: left; margin-bottom: 2rem; }
+.pricing-feature { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; font-size: .9rem; border-bottom: 1px solid rgba(0,0,0,.05); }
+.pricing-card.featured .pricing-feature { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.08); }
+.pricing-feature::before { content: '✓'; color: var(--ca); font-weight: 700; flex-shrink: 0; }
+.pricing-card .btn { width: 100%; justify-content: center; }
+.pricing-note { text-align: center; margin-top: 2rem; font-size: .88rem; color: var(--cm); }
+
+/* CONTACT */
+.contact { background: var(--cl); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+.contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.contact-detail-icon { width: 44px; height: 44px; background: var(--cw); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.contact-detail-label { font-size: .78rem; color: var(--cm); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.contact-detail-value { font-size: .95rem; font-weight: 500; }
+.contact-form { background: white; border-radius: calc(var(--r)*1.5); padding: 2.5rem; box-shadow: var(--sh); }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .5rem; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: .85rem 1.1rem; border: 1.5px solid rgba(0,0,0,.12); border-radius: var(--r); font-family: var(--fb); font-size: .95rem; transition: border-color .2s; background: var(--cl); color: var(--ct); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--ca); background: white; }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-submit { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
+.wa-btn { display: inline-flex; align-items: center; gap: .6rem; background: #25D366; color: white; padding: .9rem 1.8rem; border-radius: 50px; font-weight: 600; font-size: .95rem; transition: var(--tr); border: none; cursor: pointer; text-decoration: none; }
+.wa-btn:hover { background: #1dbc5b; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.35); color: white; }
+
+/* FOOTER */
+footer { background: var(--cp); color: white; padding: 4rem 0 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+.footer-brand p { color: rgba(255,255,255,.55); font-size: .9rem; max-width: 280px; }
+.footer-social { display: flex; gap: .7rem; margin-top: 1.5rem; }
+.social-link { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: var(--tr); color: rgba(255,255,255,.7); }
+.social-link:hover { background: var(--ca); border-color: var(--ca); color: var(--cp); transform: translateY(-3px); }
+.footer-col h4 { font-family: var(--fd); font-size: 1rem; margin-bottom: 1.2rem; color: white; }
+.footer-links { display: flex; flex-direction: column; gap: .6rem; }
+.footer-links a { color: rgba(255,255,255,.55); font-size: .88rem; transition: color .2s; }
+.footer-links a:hover { color: var(--ca); }
+.footer-bottom { padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { color: rgba(255,255,255,.35); font-size: .82rem; }
+
+/* WHATSAPP FLOAT */
+.wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 890; width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,.45); transition: var(--tr); animation: pulse-wp 2.5s infinite; text-decoration: none; }
+.wa-float:hover { transform: scale(1.12); background: #1dbc5b; }
+.wa-float svg { width: 30px; height: 30px; }
+
+/* ANIMATIONS */
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+@keyframes pulse-wp { 0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.45)} 50%{box-shadow:0 6px 32px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.15)} }
+.anim { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+.anim.vis { opacity: 1; transform: translateY(0); }
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){ .about-grid{grid-template-columns:1fr;gap:3rem} .about-img-wrap img{height:360px} .contact-grid{grid-template-columns:1fr;gap:2.5rem} .footer-grid{grid-template-columns:1fr 1fr;gap:2rem} }
+@media(max-width:768px){ .nav-links{display:none} .hamburger{display:flex} .form-row{grid-template-columns:1fr} .footer-grid{grid-template-columns:1fr} .footer-bottom{flex-direction:column;text-align:center} .pricing-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto} }
+@media(min-width:1100px){ .hero-img-wrap{display:block} }
+::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:var(--cl)} ::-webkit-scrollbar-thumb{background:rgba(26,26,46,.25);border-radius:3px}
+
+/* ══════════════════════════════════════
+   EDITOR PANEL STYLES
+   ══════════════════════════════════════ */
+#editor-toggle { position: fixed; bottom: 2rem; left: 2rem; z-index: 9999; width: 52px; height: 52px; background: var(--cp); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.3); border: none; color: white; font-size: 1.3rem; transition: var(--tr); }
+#editor-toggle:hover { background: var(--ca); color: var(--cp); transform: scale(1.1); }
+#editor-panel { position: fixed; left: 0; top: 0; bottom: 0; width: 380px; background: #0f1120; z-index: 9998; transform: translateX(-100%); transition: transform .35s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; box-shadow: 6px 0 40px rgba(0,0,0,.4); }
+#editor-panel.open { transform: translateX(0); }
+.ed-header { padding: 1.25rem 1.5rem; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.ed-header h3 { color: white; font-family: var(--fd); font-size: 1.1rem; font-style: italic; }
+.ed-header h3 span { color: var(--ca); font-style: normal; }
+.ed-close { background: rgba(255,255,255,.08); border: none; color: rgba(255,255,255,.6); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: var(--tr); }
+.ed-close:hover { background: var(--ca2); color: white; }
+.ed-tabs { display: flex; border-bottom: 1px solid rgba(255,255,255,.08); flex-shrink: 0; overflow-x: auto; }
+.ed-tab { flex: 1; min-width: 70px; padding: .75rem .5rem; background: none; border: none; color: rgba(255,255,255,.45); font-family: var(--fb); font-size: .78rem; font-weight: 500; cursor: pointer; transition: color .2s; border-bottom: 2px solid transparent; white-space: nowrap; }
+.ed-tab.active { color: var(--ca); border-bottom-color: var(--ca); }
+.ed-tab:hover:not(.active) { color: rgba(255,255,255,.75); }
+.ed-body { flex: 1; overflow-y: auto; padding: 1.25rem; }
+.ed-body::-webkit-scrollbar { width: 4px; }
+.ed-body::-webkit-scrollbar-track { background: transparent; }
+.ed-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
+.ed-section { margin-bottom: 1.5rem; }
+.ed-section-title { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.3); margin-bottom: .75rem; padding-bottom: .4rem; border-bottom: 1px solid rgba(255,255,255,.06); }
+.ed-field { margin-bottom: .85rem; }
+.ed-label { display: block; font-size: .78rem; color: rgba(255,255,255,.5); margin-bottom: .3rem; }
+.ed-input { width: 100%; padding: .55rem .75rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: white; font-family: var(--fb); font-size: .85rem; transition: border-color .2s; }
+.ed-input:focus { outline: none; border-color: var(--ca); background: rgba(255,255,255,.09); }
+.ed-input[type="color"] { padding: .3rem .4rem; height: 38px; cursor: pointer; }
+.ed-textarea { min-height: 70px; resize: vertical; }
+.ed-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.ed-btn { width: 100%; padding: .7rem; border-radius: 8px; border: none; font-family: var(--fb); font-size: .85rem; font-weight: 600; cursor: pointer; transition: var(--tr); }
+.ed-btn-primary { background: var(--ca); color: var(--cp); }
+.ed-btn-primary:hover { background: #d4952e; }
+.ed-btn-secondary { background: rgba(255,255,255,.08); color: rgba(255,255,255,.75); }
+.ed-btn-secondary:hover { background: rgba(255,255,255,.14); }
+.ed-btn-danger { background: rgba(199,95,62,.2); color: #f08060; border: 1px solid rgba(199,95,62,.3); }
+.ed-btn-danger:hover { background: rgba(199,95,62,.35); }
+.ed-footer { padding: 1rem 1.25rem; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: .6rem; flex-shrink: 0; }
+.ed-save-note { font-size: .73rem; color: rgba(255,255,255,.3); text-align: center; }
+.ed-toast { position: fixed; bottom: 6rem; left: 50%; transform: translateX(-50%) translateY(10px); background: #1a2540; color: white; padding: .7rem 1.5rem; border-radius: 50px; font-size: .85rem; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; border: 1px solid rgba(232,168,56,.3); z-index: 10000; white-space: nowrap; }
+.ed-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.card-item { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: .85rem; margin-bottom: .6rem; }
+.card-item-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.card-item-head span { font-size: .85rem; color: rgba(255,255,255,.75); font-weight: 500; }
+.card-item-head button { background: none; border: none; color: rgba(199,95,62,.7); cursor: pointer; font-size: .9rem; padding: 2px 6px; border-radius: 4px; transition: background .2s; }
+.card-item-head button:hover { background: rgba(199,95,62,.2); }
+.card-item-body { margin-top: .75rem; display: none; }
+.card-item-body.expanded { display: block; }
+.ed-add-btn { width: 100%; padding: .55rem; background: rgba(232,168,56,.1); border: 1px dashed rgba(232,168,56,.3); border-radius: 8px; color: var(--ca); font-size: .82rem; font-weight: 500; cursor: pointer; transition: var(--tr); }
+.ed-add-btn:hover { background: rgba(232,168,56,.18); }
+.color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.color-item { display: flex; align-items: center; gap: .5rem; }
+.color-item label { font-size: .78rem; color: rgba(255,255,255,.5); flex: 1; }
+.tag-input-wrap { display: flex; flex-wrap: wrap; gap: .3rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: .4rem; min-height: 38px; cursor: text; }
+.benefit-tag { display: inline-flex; align-items: center; gap: .3rem; background: rgba(232,168,56,.15); color: var(--ca); font-size: .75rem; padding: .2rem .5rem; border-radius: 50px; }
+.benefit-tag button { background: none; border: none; color: var(--ca); cursor: pointer; font-size: .8rem; line-height: 1; padding: 0 1px; }
+.tag-input { background: none; border: none; color: white; font-size: .82rem; font-family: var(--fb); min-width: 80px; flex: 1; outline: none; padding: .1rem .2rem; }
+</style>
+</head>
+<body>
+
+<!-- ══════ WHATSAPP FLOAT ══════ -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ══════ NAVBAR ══════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#inicio" id="navLogo">Canta <span>Cami Castro</span></a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#metodologia">Metodología</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#contacto" class="nav-cta">Reserva tu clase</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a>
+  <a href="#clases">Clases</a><a href="#metodologia">Metodología</a>
+  <a href="#testimonios">Testimonios</a><a href="#precios">Precios</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div><div class="hero-pattern"></div>
+  <div class="hero-img-wrap"><img id="heroImg" src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900&q=80" alt="Música"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag" id="heroTag">♪ Clases online en vivo</div>
+      <h1 id="heroTitle">La música que soñaste <em>comienza hoy</em></h1>
+      <p class="hero-desc" id="heroDesc">Aprende piano, guitarra, ukelele, canto o estimulación musical para tu bebé desde la comodidad de tu hogar. Profesores apasionados, metodología personalizada y resultados reales.</p>
+      <div class="hero-buttons">
+        <a href="#contacto" class="btn btn-primary" id="heroBtnP">🎵 Reserva tu clase gratis</a>
+        <a href="#clases" class="btn btn-secondary" id="heroBtnS">Ver clases disponibles</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="hero-stat-num" id="stat1n">+200</span><span class="hero-stat-label" id="stat1l">Estudiantes activos</span></div>
+        <div><span class="hero-stat-num" id="stat2n">5</span><span class="hero-stat-label" id="stat2l">Especialidades musicales</span></div>
+        <div><span class="hero-stat-num" id="stat3n">98%</span><span class="hero-stat-label" id="stat3l">Satisfacción</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">Explorar</div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section class="about section" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap anim"><img id="aboutImg" src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=700&q=80" alt="Escuela">
+        <div class="about-img-accent"><span id="aboutAccNum">8+</span><span id="aboutAccTxt">Años transformando vidas con música</span></div>
+      </div>
+      <div class="anim d2">
+        <div class="tag" id="aboutTag">Nuestra historia</div>
+        <h2 id="aboutTitle">Nacimos de la pasión por enseñar música con amor</h2>
+        <p id="aboutP1" style="margin-bottom:1rem">Canta Cami Castro nació de un sueño sencillo pero poderoso: hacer que la música sea accesible para todos, sin importar la edad ni la experiencia previa. Somos un equipo de músicos y educadores que creemos en el poder transformador del arte.</p>
+        <p id="aboutP2">Nuestra metodología combina técnica rigurosa con un enfoque lúdico y emocional, adaptándonos siempre al ritmo y personalidad de cada estudiante.</p>
+        <div class="about-values">
+          <div class="about-value"><div class="about-value-icon">🎯</div><div class="about-value-text"><strong>Personalizado</strong><span>Cada estudiante es único</span></div></div>
+          <div class="about-value"><div class="about-value-icon">❤️</div><div class="about-value-text"><strong>Con pasión</strong><span>Enseñamos lo que amamos</span></div></div>
+          <div class="about-value"><div class="about-value-icon">🌱</div><div class="about-value-text"><strong>A tu ritmo</strong><span>Sin presiones, con metas</span></div></div>
+          <div class="about-value"><div class="about-value-icon">🏆</div><div class="about-value-text"><strong>Resultados reales</strong><span>Tocando desde el primer mes</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CLASSES ══════ -->
+<section class="classes section" id="clases">
+  <div class="container">
+    <div class="tag section-title anim">Lo que ofrecemos</div>
+    <h2 class="section-title anim d1" id="classesTitle">Nuestras clases musicales</h2>
+    <p class="section-subtitle anim d2" id="classesSub">Desde el primer acorde hasta los escenarios más soñados.</p>
+    <div class="classes-grid" id="classesGrid"></div>
+  </div>
+</section>
+
+<!-- ══════ METHOD ══════ -->
+<section class="method section" id="metodologia">
+  <div class="container">
+    <div class="tag section-title" style="background:rgba(232,168,56,.15);color:var(--ca)">Cómo trabajamos</div>
+    <h2 class="section-title anim" id="methodTitle">Tu clase, a tu manera y desde donde quieras</h2>
+    <p class="section-subtitle anim d1" id="methodSub">Las clases online no son solo videoconferencias. Son experiencias musicales completas e interactivas.</p>
+    <div class="method-grid" id="methodGrid"></div>
+    <div class="method-benefits anim" style="margin-top:4rem">
+      <div class="method-benefits-title">🎼 Beneficios comprobados del aprendizaje musical</div>
+      <div class="benefits-list" id="benefitsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TESTIMONIALS ══════ -->
+<section class="testimonials section" id="testimonios">
+  <div class="container">
+    <div class="tag section-title anim">Lo que dicen nuestros estudiantes</div>
+    <h2 class="section-title anim d1" id="testimonialsTitle">Historias que nos inspiran</h2>
+    <p class="section-subtitle anim d2" id="testimonialsSub">Familias y adultos que encontraron en la música algo mucho más que notas.</p>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </div>
+</section>
+
+<!-- ══════ GALLERY ══════ -->
+<section class="gallery section" id="galeria">
+  <div class="container">
+    <div class="tag section-title anim">Momentos musicales</div>
+    <h2 class="section-title anim d1" id="galleryTitle">Ve la magia en acción</h2>
+    <p class="section-subtitle anim d2" id="gallerySub">Imágenes y videos de nuestras clases y recitales.</p>
+    <div class="gallery-tabs" id="galleryTabs"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ══════ PRICING ══════ -->
+<section class="pricing section" id="precios">
+  <div class="container">
+    <div class="tag section-title anim">Invierte en tu talento</div>
+    <h2 class="section-title anim d1" id="pricingTitle">Planes que se adaptan a ti</h2>
+    <p class="section-subtitle anim d2" id="pricingSub">Sin costos ocultos. Sin contratos. Comienza cuando quieras.</p>
+    <div class="pricing-grid" id="pricingGrid"></div>
+    <p class="pricing-note anim" id="pricingNote">💳 Primera clase de prueba gratuita sin compromiso.</p>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section class="contact section" id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="anim">
+        <div class="tag">Hablemos</div>
+        <h2 id="contactTitle">¿Listo para comenzar tu aventura musical?</h2>
+        <p id="contactDesc" style="margin-bottom:2rem">Escríbenos y te ayudamos a elegir la clase perfecta para ti o tu familia.</p>
+        <div class="contact-detail"><div class="contact-detail-icon">📱</div><div><div class="contact-detail-label">WhatsApp</div><div class="contact-detail-value" id="contactPhone">+57 300 000 0000</div></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">✉️</div><div><div class="contact-detail-label">Email</div><div class="contact-detail-value" id="contactEmail">hola@cantacamicastro.com</div></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">⏰</div><div><div class="contact-detail-label">Horario</div><div class="contact-detail-value" id="contactHours">Lun – Sab: 7am – 9pm</div></div></div>
+      </div>
+      <div class="anim d2">
+        <div class="contact-form">
+          <h3 style="margin-bottom:1.5rem;font-size:1.2rem">Envíanos un mensaje</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label>Nombre *</label><input type="text" id="fName" placeholder="Tu nombre" required></div>
+              <div class="form-group"><label>Email *</label><input type="email" id="fEmail" placeholder="tu@email.com" required></div>
+            </div>
+            <div class="form-group"><label>WhatsApp</label><input type="tel" id="fPhone" placeholder="+57 300 000 0000"></div>
+            <div class="form-group"><label>Clase de interés</label>
+              <select id="fClass"><option value="">Selecciona...</option><option>Piano</option><option>Guitarra</option><option>Ukelele</option><option>Canto</option><option>Estimulación para bebés</option></select>
+            </div>
+            <div class="form-group"><label>Mensaje</label><textarea id="fMsg" placeholder="Cuéntanos sobre ti..."></textarea></div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">Enviar ✉️</button>
+              <a id="waContactBtn" href="#" target="_blank" class="wa-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#inicio" style="display:block;margin-bottom:1rem">Canta <span style="color:var(--ca)">Cami Castro</span></a>
+        <p id="footerDesc">Transformamos vidas a través de la música. Clases online de piano, guitarra, ukelele, canto y estimulación musical para bebés.</p>
+        <div class="footer-social" id="footerSocial"></div>
+      </div>
+      <div class="footer-col"><h4>Clases</h4><div class="footer-links"><a href="#clases">Piano</a><a href="#clases">Guitarra</a><a href="#clases">Ukelele</a><a href="#clases">Canto</a><a href="#clases">Bebés</a></div></div>
+      <div class="footer-col"><h4>Escuela</h4><div class="footer-links"><a href="#nosotros">Nosotros</a><a href="#metodologia">Metodología</a><a href="#testimonios">Testimonios</a><a href="#precios">Precios</a></div></div>
+      <div class="footer-col"><h4>Contacto</h4><div class="footer-links"><a id="ftrPhone" href="#">📱 +57 300 000 0000</a><a id="ftrEmail" href="#">✉️ hola@cantacamicastro.com</a><a id="ftrWA" href="#" target="_blank">💬 WhatsApp</a></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footerCopy">© 2025 Canta Cami Castro. Todos los derechos reservados.</p>
+      <p>Hecho con ❤️ para músicos</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     EDITOR PANEL
+     ══════════════════════════════════════ -->
+<button id="editor-toggle" title="Abrir editor visual">✏️</button>
+<div id="ed-toast" class="ed-toast"></div>
+
+<div id="editor-panel">
+  <div class="ed-header">
+    <h3>Editor <span>Visual</span></h3>
+    <button class="ed-close" id="edClose">✕</button>
+  </div>
+  <div class="ed-tabs" id="edTabs">
+    <button class="ed-tab active" data-tab="general">General</button>
+    <button class="ed-tab" data-tab="hero">Inicio</button>
+    <button class="ed-tab" data-tab="nosotros">Nosotros</button>
+    <button class="ed-tab" data-tab="clases">Clases</button>
+    <button class="ed-tab" data-tab="testimonios">Testimonios</button>
+    <button class="ed-tab" data-tab="precios">Precios</button>
+    <button class="ed-tab" data-tab="contacto">Contacto</button>
+    <button class="ed-tab" data-tab="colores">Colores</button>
+  </div>
+  <div class="ed-body" id="edBody"></div>
+  <div class="ed-footer">
+    <button class="ed-btn ed-btn-primary" id="edDownload">⬇️ Descargar página actualizada</button>
+    <p class="ed-save-note">Los cambios se ven en tiempo real. Descarga para guardar.</p>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   DATA — Estado central de la página
+   ══════════════════════════════════════════════════════ */
+let DATA = {
+  general: {
+    nombre: "Canta Cami Castro",
+    whatsapp: "573001234567",
+    waMsg: "Hola! Me interesa tomar clases de música. ¿Pueden darme más información?",
+    footerDesc: "Transformamos vidas a través de la música. Clases online de piano, guitarra, ukelele, canto y estimulación musical para bebés.",
+    footerCopy: "© 2025 Canta Cami Castro. Todos los derechos reservados.",
+    redes: [
+      { red: "Instagram", href: "https://instagram.com/cantacamicastro", icon: "📸" },
+      { red: "Facebook",  href: "https://facebook.com/cantacamicastro", icon: "📘" },
+      { red: "YouTube",   href: "https://youtube.com/cantacamicastro",  icon: "▶️" },
+      { red: "TikTok",    href: "https://tiktok.com/@cantacamicastro",  icon: "🎵" },
+    ]
+  },
+  hero: {
+    tag: "♪ Clases online en vivo",
+    titulo: "La música que soñaste <em>comienza hoy</em>",
+    desc: "Aprende piano, guitarra, ukelele, canto o estimulación musical para tu bebé desde la comodidad de tu hogar. Profesores apasionados, metodología personalizada y resultados reales.",
+    btn1: "🎵 Reserva tu clase gratis",
+    btn2: "Ver clases disponibles",
+    imagen: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900&q=80",
+    stat1n: "+200", stat1l: "Estudiantes activos",
+    stat2n: "5",    stat2l: "Especialidades musicales",
+    stat3n: "98%",  stat3l: "Satisfacción",
+  },
+  nosotros: {
+    tag: "Nuestra historia",
+    titulo: "Nacimos de la pasión por enseñar música con amor",
+    p1: "Canta Cami Castro nació de un sueño sencillo pero poderoso: hacer que la música sea accesible para todos, sin importar la edad ni la experiencia previa. Somos un equipo de músicos y educadores que creemos en el poder transformador del arte.",
+    p2: "Nuestra metodología combina técnica rigurosa con un enfoque lúdico y emocional, adaptándonos siempre al ritmo y personalidad de cada estudiante.",
+    imagen: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=700&q=80",
+    accNum: "8+",
+    accTxt: "Años transformando vidas con música",
+  },
+  clases: [
+    { emoji:"🎹", nombre:"Piano", edad:"Desde 5 años", badge:"Más popular", imagen:"https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=500&q=70", desc:"Aprende desde las primeras notas hasta obras clásicas y contemporáneas.", beneficios:["Memoria y concentración","Coordinación motora","Creatividad musical"] },
+    { emoji:"🎸", nombre:"Guitarra", edad:"Desde 7 años", badge:"", imagen:"https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500&q=70", desc:"Guitarra acústica, clásica o eléctrica. Desde acordes básicos hasta solos.", beneficios:["Expresión artística","Disciplina y paciencia","Confianza en escena"] },
+    { emoji:"🪗", nombre:"Ukelele", edad:"Desde 4 años", badge:"Ideal para niños", imagen:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=70", desc:"El instrumento más alegre y accesible. Perfecto para comenzar en la música.", beneficios:["Fácil para principiantes","Tamaño ideal para niños","Sonido alegre"] },
+    { emoji:"🎤", nombre:"Canto", edad:"Desde 6 años", badge:"", imagen:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&q=70", desc:"Técnica vocal, respiración, afinación y expresión para cantar con seguridad.", beneficios:["Salud respiratoria","Autoestima","Expresión emocional"] },
+    { emoji:"🍼", nombre:"Estimulación Musical para Bebés", edad:"0 a 3 años", badge:"Con mamá o papá", imagen:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&q=70", desc:"Canciones, rimas y juegos musicales que estimulan el desarrollo de tu bebé.", beneficios:["Desarrollo cognitivo","Vínculo familiar","Sensibilidad musical"] },
+  ],
+  metodo: [
+    { num:"01", titulo:"Clase diagnóstico gratis", texto:"Comenzamos con una sesión de evaluación donde conocemos tu nivel y objetivos." },
+    { num:"02", titulo:"Plan personalizado", texto:"Diseñamos un plan adaptado a tu estilo de música favorito y tus metas." },
+    { num:"03", titulo:"Clases en vivo semanales", texto:"Sesiones por videollamada con tu profesor, con seguimiento constante." },
+    { num:"04", titulo:"Materiales y grabaciones", texto:"Accedes a partituras, videos tutoriales y grabación de cada clase." },
+  ],
+  beneficios: [
+    "Mejora la memoria y concentración","Reduce el estrés y la ansiedad",
+    "Fortalece la coordinación motora","Aumenta la autoestima personal",
+    "Estimula la creatividad","Crea lazos familiares únicos",
+    "Desarrolla la disciplina de manera divertida","Abre puertas a nuevas amistades",
+  ],
+  testimonios: [
+    { texto:"Mi hija lleva 6 meses con piano online. Ver cómo avanza cada semana no tiene precio. La profesora es increíblemente paciente.", nombre:"Laura M.", rol:"Mamá de estudiante de piano", stars:5, inicial:"L" },
+    { texto:"Soy adulto y siempre quise aprender guitarra. Con las clases online puedo practicar en mi horario. ¡Ya toco mis canciones favoritas!", nombre:"Carlos R.", rol:"Estudiante de guitarra, 38 años", stars:5, inicial:"C" },
+    { texto:"Las clases de estimulación para bebés son lo más especial que hemos hecho como familia. Cantamos y aprendemos juntos.", nombre:"Valentina G.", rol:"Mamá de estimulación musical", stars:5, inicial:"V" },
+    { texto:"Tomé canto para superar el miedo escénico. ¡Cambió mi vida por completo!", nombre:"Andrés P.", rol:"Estudiante de canto, 25 años", stars:5, inicial:"A" },
+  ],
+  galeria: {
+    tabs: ["Todas","Clases","Recitales","Videos"],
+    items: [
+      { tipo:"imagen", tab:"Clases",    src:"https://images.unsplash.com/photo-1619983081563-430f63602796?w=500&q=70", alt:"Clase de piano" },
+      { tipo:"imagen", tab:"Clases",    src:"https://images.unsplash.com/photo-1543443258-92b04ad5ec6b?w=500&q=70", alt:"Estudiante guitarra" },
+      { tipo:"imagen", tab:"Recitales", src:"https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=500&q=70", alt:"Recital" },
+      { tipo:"imagen", tab:"Clases",    src:"https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=500&q=70", alt:"Clase de canto" },
+      { tipo:"video",  tab:"Videos",    youtubeId:"kJQP7kiw5Fk", alt:"Video presentación" },
+      { tipo:"imagen", tab:"Recitales", src:"https://images.unsplash.com/photo-1524230616393-ded81ef67571?w=500&q=70", alt:"Momento especial" },
+    ]
+  },
+  precios: [
+    { nombre:"Esencial", precio:"80", moneda:"$", periodo:"/ mes · 4 clases", badge:"", featured:false, features:["4 clases de 45 min","1 instrumento","Material digital","Grabación de clases","Chat con el profesor"] },
+    { nombre:"Frecuente", precio:"140", moneda:"$", periodo:"/ mes · 8 clases", badge:"⭐ Más elegido", featured:true, features:["8 clases de 45 min","1 instrumento","Material + partituras","Grabación de clases","Chat prioritario","Evaluación mensual"] },
+    { nombre:"Familia", precio:"220", moneda:"$", periodo:"/ mes · hasta 3 personas", badge:"", featured:false, features:["Hasta 3 integrantes","8 clases por persona","Múltiples instrumentos","Material completo","Clases familiares"] },
+  ],
+  contacto: {
+    titulo: "¿Listo para comenzar tu aventura musical?",
+    desc: "Escríbenos y te ayudamos a elegir la clase perfecta para ti o tu familia. Respondemos en menos de 24 horas.",
+    phone: "+57 300 000 0000",
+    email: "hola@cantacamicastro.com",
+    hours: "Lun – Sab: 7am – 9pm",
+    pricingNote: "💳 Primera clase de prueba gratuita sin compromiso.",
+  },
+  colores: {
+    primary: "#1a1a2e",
+    secondary: "#16213e",
+    accent: "#e8a838",
+    accent2: "#c75f3e",
+    warm: "#f5e6c8",
+    light: "#fdfaf4",
+  }
+};
+
+/* ══════════════════════════════════════════════════════
+   RENDER FUNCTIONS
+   ══════════════════════════════════════════════════════ */
+let activeGalleryTab = "Todas";
+
+function waURL(msg) {
+  return `https://wa.me/${DATA.general.whatsapp}?text=${encodeURIComponent(msg||DATA.general.waMsg)}`;
+}
+
+function applyColors() {
+  const r = document.documentElement.style;
+  r.setProperty('--cp',  DATA.colores.primary);
+  r.setProperty('--cs',  DATA.colores.secondary);
+  r.setProperty('--ca',  DATA.colores.accent);
+  r.setProperty('--ca2', DATA.colores.accent2);
+  r.setProperty('--cw',  DATA.colores.warm);
+  r.setProperty('--cl',  DATA.colores.light);
+}
+
+function renderHero() {
+  const d = DATA.hero;
+  document.getElementById('heroTag').textContent = d.tag;
+  document.getElementById('heroTitle').innerHTML = d.titulo;
+  document.getElementById('heroDesc').textContent = d.desc;
+  document.getElementById('heroBtnP').textContent = d.btn1;
+  document.getElementById('heroBtnS').textContent = d.btn2;
+  document.getElementById('heroImg').src = d.imagen;
+  document.getElementById('stat1n').textContent = d.stat1n;
+  document.getElementById('stat1l').textContent = d.stat1l;
+  document.getElementById('stat2n').textContent = d.stat2n;
+  document.getElementById('stat2l').textContent = d.stat2l;
+  document.getElementById('stat3n').textContent = d.stat3n;
+  document.getElementById('stat3l').textContent = d.stat3l;
+}
+
+function renderNosotros() {
+  const d = DATA.nosotros;
+  document.getElementById('aboutTag').textContent = d.tag;
+  document.getElementById('aboutTitle').textContent = d.titulo;
+  document.getElementById('aboutP1').textContent = d.p1;
+  document.getElementById('aboutP2').textContent = d.p2;
+  document.getElementById('aboutImg').src = d.imagen;
+  document.getElementById('aboutAccNum').textContent = d.accNum;
+  document.getElementById('aboutAccTxt').textContent = d.accTxt;
+}
+
+function renderClases() {
+  document.getElementById('classesGrid').innerHTML = DATA.clases.map((c,i) => `
+    <article class="class-card anim d${(i%4)+1}">
+      <div class="class-card-img">
+        <img src="${c.imagen}" alt="${c.nombre}" loading="lazy">
+        <div class="class-card-emoji">${c.emoji}</div>
+        ${c.badge ? `<div class="class-card-badge">${c.badge}</div>` : ''}
+      </div>
+      <div class="class-card-body">
+        <div class="class-card-age">🎂 ${c.edad}</div>
+        <h3>${c.nombre}</h3>
+        <p>${c.desc}</p>
+        <div class="class-benefits">${c.beneficios.map(b=>`<span class="class-benefit">✓ ${b}</span>`).join('')}</div>
+        <a href="#contacto" class="class-card-link">Quiero esta clase →</a>
+      </div>
+    </article>`).join('');
+}
+
+function renderMetodo() {
+  document.getElementById('methodGrid').innerHTML = DATA.metodo.map((m,i) => `
+    <div class="method-card anim d${i+1}">
+      <div class="method-num">${m.num}</div>
+      <h3>${m.titulo}</h3><p>${m.texto}</p>
+    </div>`).join('');
+  document.getElementById('benefitsList').innerHTML = DATA.beneficios.map(b => `
+    <div class="benefit-item"><span class="benefit-check">♪</span><span>${b}</span></div>`).join('');
+}
+
+function renderTestimonios() {
+  document.getElementById('testimonialsGrid').innerHTML = DATA.testimonios.map((t,i) => `
+    <article class="testimonial-card anim d${(i%3)+1}">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">${t.texto}</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">${t.inicial}</div>
+        <div>
+          <div class="testimonial-name">${t.nombre}</div>
+          <div class="testimonial-role">${t.rol}</div>
+          <div class="testimonial-stars">${'★'.repeat(t.stars)}</div>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+function renderGaleria() {
+  const tabsEl = document.getElementById('galleryTabs');
+  tabsEl.innerHTML = DATA.galeria.tabs.map(t => `
+    <button class="gallery-tab${t===activeGalleryTab?' active':''}" onclick="setGTab('${t}')">${t}</button>`).join('');
+  const items = activeGalleryTab==='Todas' ? DATA.galeria.items : DATA.galeria.items.filter(i=>i.tab===activeGalleryTab);
+  document.getElementById('galleryGrid').innerHTML = items.map(item => {
+    if(item.tipo==='video') return `<div class="gallery-video" style="grid-column:span 2"><iframe src="https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0" title="${item.alt}" allowfullscreen loading="lazy"></iframe></div>`;
+    return `<div class="gallery-item"><img src="${item.src}" alt="${item.alt}" loading="lazy"><div class="gallery-item-overlay"><span>🔍</span></div></div>`;
+  }).join('');
+}
+function setGTab(t){ activeGalleryTab=t; renderGaleria(); }
+
+function renderPrecios() {
+  document.getElementById('pricingGrid').innerHTML = DATA.precios.map(p => `
+    <div class="pricing-card${p.featured?' featured':''} anim">
+      ${p.badge ? `<div class="pricing-badge">${p.badge}</div>` : ''}
+      <div class="pricing-name">${p.nombre}</div>
+      <div class="pricing-price"><span class="pricing-currency">${p.moneda}</span>${p.precio}</div>
+      <div class="pricing-period">${p.periodo}</div>
+      <div class="pricing-features">${p.features.map(f=>`<div class="pricing-feature">${f}</div>`).join('')}</div>
+      <a href="#contacto" class="${p.featured?'btn btn-primary':'btn btn-outline'}">Empezar →</a>
+    </div>`).join('');
+  document.getElementById('pricingNote').textContent = DATA.contacto.pricingNote;
+}
+
+function renderContacto() {
+  const d = DATA.contacto;
+  document.getElementById('contactTitle').textContent = d.titulo;
+  document.getElementById('contactDesc').textContent = d.desc;
+  document.getElementById('contactPhone').textContent = d.phone;
+  document.getElementById('contactEmail').textContent = d.email;
+  document.getElementById('contactHours').textContent = d.hours;
+}
+
+function renderGeneral() {
+  document.getElementById('footerDesc').textContent = DATA.general.footerDesc;
+  document.getElementById('footerCopy').textContent = DATA.general.footerCopy;
+  document.getElementById('footerSocial').innerHTML = DATA.general.redes.map(r =>
+    `<a href="${r.href}" class="social-link" target="_blank" rel="noopener" title="${r.red}">${r.icon}</a>`).join('');
+  const waU = waURL();
+  document.getElementById('waFloat').href = waU;
+  document.getElementById('waContactBtn').href = waU;
+  document.getElementById('ftrPhone').href = `tel:${DATA.general.whatsapp}`;
+  document.getElementById('ftrEmail').href = `mailto:${DATA.contacto.email}`;
+  document.getElementById('ftrWA').href = waU;
+  document.getElementById('ftrPhone').childNodes[0].textContent = `📱 ${DATA.contacto.phone}`;
+}
+
+function renderAll() {
+  applyColors();
+  renderHero();
+  renderNosotros();
+  renderClases();
+  renderMetodo();
+  renderTestimonios();
+  renderGaleria();
+  renderPrecios();
+  renderContacto();
+  renderGeneral();
+  setTimeout(initAnimations, 80);
+}
+
+/* ══════════════════════════════════════════════════════
+   EDITOR — Tab content builders
+   ══════════════════════════════════════════════════════ */
+function field(label, id, value, type='text', placeholder='') {
+  if(type==='textarea') return `<div class="ed-field"><label class="ed-label">${label}</label><textarea class="ed-input ed-textarea" data-bind="${id}" placeholder="${placeholder}">${value||''}</textarea></div>`;
+  return `<div class="ed-field"><label class="ed-label">${label}</label><input class="ed-input" type="${type}" data-bind="${id}" value="${(value||'').replace(/"/g,'&quot;')}" placeholder="${placeholder}"></div>`;
+}
+function row2(f1,f2){ return `<div class="ed-row">${f1}${f2}</div>`; }
+
+const TABS_CONTENT = {
+  general: () => `
+    <div class="ed-section"><div class="ed-section-title">Identidad</div>
+      ${field('Nombre del negocio','general.nombre',DATA.general.nombre)}
+      ${field('WhatsApp (solo números, con código de país)','general.whatsapp',DATA.general.whatsapp,'text','+573001234567')}
+      ${field('Mensaje predeterminado de WhatsApp','general.waMsg',DATA.general.waMsg,'textarea')}
+    </div>
+    <div class="ed-section"><div class="ed-section-title">Footer</div>
+      ${field('Descripción del footer','general.footerDesc',DATA.general.footerDesc,'textarea')}
+      ${field('Texto de copyright','general.footerCopy',DATA.general.footerCopy)}
+    </div>
+    <div class="ed-section"><div class="ed-section-title">Redes sociales</div>
+      ${DATA.general.redes.map((r,i)=>`
+        <div class="card-item">
+          <div class="card-item-head" onclick="toggleCard(this)"><span>${r.icon} ${r.red}</span></div>
+          <div class="card-item-body">
+            ${field('URL','general.redes['+i+'].href',r.href,'url')}
+          </div>
+        </div>`).join('')}
+    </div>`,
+
+  hero: () => `
+    <div class="ed-section"><div class="ed-section-title">Textos</div>
+      ${field('Etiqueta superior','hero.tag',DATA.hero.tag)}
+      ${field('Título principal (usa &lt;em&gt; para dorado)','hero.titulo',DATA.hero.titulo)}
+      ${field('Descripción','hero.desc',DATA.hero.desc,'textarea')}
+      ${row2(field('Botón 1','hero.btn1',DATA.hero.btn1),field('Botón 2','hero.btn2',DATA.hero.btn2))}
+    </div>
+    <div class="ed-section"><div class="ed-section-title">Imagen de fondo</div>
+      ${field('URL de la imagen','hero.imagen',DATA.hero.imagen,'url')}
+    </div>
+    <div class="ed-section"><div class="ed-section-title">Estadísticas</div>
+      ${row2(field('Número 1','hero.stat1n',DATA.hero.stat1n),field('Etiqueta 1','hero.stat1l',DATA.hero.stat1l))}
+      ${row2(field('Número 2','hero.stat2n',DATA.hero.stat2n),field('Etiqueta 2','hero.stat2l',DATA.hero.stat2l))}
+      ${row2(field('Número 3','hero.stat3n',DATA.hero.stat3n),field('Etiqueta 3','hero.stat3l',DATA.hero.stat3l))}
+    </div>`,
+
+  nosotros: () => `
+    <div class="ed-section"><div class="ed-section-title">Textos</div>
+      ${field('Etiqueta','nosotros.tag',DATA.nosotros.tag)}
+      ${field('Título','nosotros.titulo',DATA.nosotros.titulo)}
+      ${field('Párrafo 1','nosotros.p1',DATA.nosotros.p1,'textarea')}
+      ${field('Párrafo 2','nosotros.p2',DATA.nosotros.p2,'textarea')}
+    </div>
+    <div class="ed-section"><div class="ed-section-title">Imagen y acento</div>
+      ${field('URL de imagen','nosotros.imagen',DATA.nosotros.imagen,'url')}
+      ${row2(field('Número/acento','nosotros.accNum',DATA.nosotros.accNum),field('Texto del acento','nosotros.accTxt',DATA.nosotros.accTxt))}
+    </div>`,
+
+  clases: () => `
+    <div id="clasesCards">
+    ${DATA.clases.map((c,i)=>`
+      <div class="card-item">
+        <div class="card-item-head" onclick="toggleCard(this)">
+          <span>${c.emoji} ${c.nombre}</span>
+          <button onclick="deleteClase(${i});event.stopPropagation()">🗑️</button>
+        </div>
+        <div class="card-item-body">
+          ${row2(field('Emoji','clases['+i+'].emoji',c.emoji),field('Badge','clases['+i+'].badge',c.badge))}
+          ${field('Nombre','clases['+i+'].nombre',c.nombre)}
+          ${field('Edad recomendada','clases['+i+'].edad',c.edad)}
+          ${field('Imagen URL','clases['+i+'].imagen',c.imagen,'url')}
+          ${field('Descripción','clases['+i+'].desc',c.desc,'textarea')}
+          <div class="ed-field"><label class="ed-label">Beneficios (uno por etiqueta)</label>
+            <div class="tag-input-wrap" data-bind="clases[${i}].beneficios" onclick="focusTagInput(this)">
+              ${c.beneficios.map((b,j)=>`<span class="benefit-tag">${b}<button onclick="removeBenefit(${i},${j})">×</button></span>`).join('')}
+              <input class="tag-input" placeholder="Escribe y Enter..." onkeydown="addBenefit(event,${i})">
+            </div>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <button class="ed-add-btn" style="margin-top:.75rem" onclick="addClase()">+ Agregar nueva clase</button>`,
+
+  testimonios: () => `
+    <div id="testimCards">
+    ${DATA.testimonios.map((t,i)=>`
+      <div class="card-item">
+        <div class="card-item-head" onclick="toggleCard(this)">
+          <span>${t.inicial} — ${t.nombre}</span>
+          <button onclick="deleteTestim(${i});event.stopPropagation()">🗑️</button>
+        </div>
+        <div class="card-item-body">
+          ${field('Testimonio','testimonios['+i+'].texto',t.texto,'textarea')}
+          ${row2(field('Nombre','testimonios['+i+'].nombre',t.nombre),field('Inicial (avatar)','testimonios['+i+'].inicial',t.inicial))}
+          ${field('Rol / descripción','testimonios['+i+'].rol',t.rol)}
+        </div>
+      </div>`).join('')}
+    </div>
+    <button class="ed-add-btn" style="margin-top:.75rem" onclick="addTestim()">+ Agregar testimonio</button>`,
+
+  precios: () => `
+    ${DATA.precios.map((p,i)=>`
+      <div class="card-item">
+        <div class="card-item-head" onclick="toggleCard(this)">
+          <span>💰 ${p.nombre}${p.featured?' ⭐':''}</span>
+        </div>
+        <div class="card-item-body">
+          ${row2(field('Nombre del plan','precios['+i+'].nombre',p.nombre),field('Badge (opcional)','precios['+i+'].badge',p.badge))}
+          ${row2(field('Precio','precios['+i+'].precio',p.precio),field('Moneda','precios['+i+'].moneda',p.moneda))}
+          ${field('Período / descripción','precios['+i+'].periodo',p.periodo)}
+          <div class="ed-field"><label class="ed-label">Características</label>
+            <div class="tag-input-wrap" data-bind="precios[${i}].features" onclick="focusTagInput(this)">
+              ${p.features.map((f,j)=>`<span class="benefit-tag">${f}<button onclick="removeFeature(${i},${j})">×</button></span>`).join('')}
+              <input class="tag-input" placeholder="Escribe y Enter..." onkeydown="addFeature(event,${i})">
+            </div>
+          </div>
+        </div>
+      </div>`).join('')}
+    <div class="ed-field" style="margin-top:1rem">
+      ${field('Nota debajo de precios','contacto.pricingNote',DATA.contacto.pricingNote)}
+    </div>`,
+
+  contacto: () => `
+    <div class="ed-section"><div class="ed-section-title">Textos</div>
+      ${field('Título','contacto.titulo',DATA.contacto.titulo)}
+      ${field('Descripción','contacto.desc',DATA.contacto.desc,'textarea')}
+    </div>
+    <div class="ed-section"><div class="ed-section-title">Datos de contacto</div>
+      ${field('Teléfono / WhatsApp','contacto.phone',DATA.contacto.phone)}
+      ${field('Email','contacto.email',DATA.contacto.email,'email')}
+      ${field('Horario de atención','contacto.hours',DATA.contacto.hours)}
+    </div>`,
+
+  colores: () => `
+    <div class="ed-section"><div class="ed-section-title">Paleta de colores</div>
+      <div class="color-grid">
+        <div class="color-item"><input class="ed-input" type="color" data-bind="colores.primary" value="${DATA.colores.primary}"><label class="ed-label">Fondo principal</label></div>
+        <div class="color-item"><input class="ed-input" type="color" data-bind="colores.secondary" value="${DATA.colores.secondary}"><label class="ed-label">Fondo secundario</label></div>
+        <div class="color-item"><input class="ed-input" type="color" data-bind="colores.accent" value="${DATA.colores.accent}"><label class="ed-label">Dorado / acento</label></div>
+        <div class="color-item"><input class="ed-input" type="color" data-bind="colores.accent2" value="${DATA.colores.accent2}"><label class="ed-label">Terracota</label></div>
+        <div class="color-item"><input class="ed-input" type="color" data-bind="colores.warm" value="${DATA.colores.warm}"><label class="ed-label">Crema cálida</label></div>
+        <div class="color-item"><input class="ed-input" type="color" data-bind="colores.light" value="${DATA.colores.light}"><label class="ed-label">Fondo claro</label></div>
+      </div>
+      <button class="ed-btn ed-btn-secondary" style="margin-top:1rem" onclick="resetColors()">↺ Restaurar colores originales</button>
+    </div>`,
+};
+
+/* ══════════════════════════════════════════════════════
+   EDITOR LOGIC
+   ══════════════════════════════════════════════════════ */
+let activeEdTab = 'general';
+
+function openEdTab(tab) {
+  activeEdTab = tab;
+  document.querySelectorAll('.ed-tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
+  document.getElementById('edBody').innerHTML = TABS_CONTENT[tab]();
+  bindInputs();
+}
+
+function bindInputs() {
+  document.querySelectorAll('.ed-input[data-bind]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const path = inp.dataset.bind;
+      setNested(DATA, path, inp.value);
+      renderAll();
+    });
+  });
+}
+
+function setNested(obj, path, value) {
+  const keys = path.replace(/\[(\d+)\]/g,'.$1').split('.');
+  let cur = obj;
+  for(let i=0; i<keys.length-1; i++) cur = cur[keys[i]];
+  cur[keys[keys.length-1]] = value;
+}
+
+function toggleCard(head) {
+  const body = head.nextElementSibling;
+  body.classList.toggle('expanded');
+}
+
+function focusTagInput(wrap) {
+  wrap.querySelector('.tag-input').focus();
+}
+
+// Clases helpers
+function addClase() {
+  DATA.clases.push({ emoji:"🎵", nombre:"Nueva clase", edad:"Desde X años", badge:"", imagen:"https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=500&q=70", desc:"Descripción de la clase.", beneficios:["Beneficio 1"] });
+  openEdTab('clases'); renderClases();
+}
+function deleteClase(i) {
+  if(DATA.clases.length<=1) return toast('Debe haber al menos una clase');
+  DATA.clases.splice(i,1); openEdTab('clases'); renderClases();
+}
+function addBenefit(e,i) {
+  if(e.key==='Enter'){ e.preventDefault(); const v=e.target.value.trim(); if(v){ DATA.clases[i].beneficios.push(v); e.target.value=''; openEdTab('clases'); renderClases(); } }
+}
+function removeBenefit(i,j) {
+  DATA.clases[i].beneficios.splice(j,1); openEdTab('clases'); renderClases();
+}
+
+// Testimonios helpers
+function addTestim() {
+  DATA.testimonios.push({ texto:"Testimonio aquí.", nombre:"Nombre Apellido", rol:"Descripción", stars:5, inicial:"N" });
+  openEdTab('testimonios'); renderTestimonios();
+}
+function deleteTestim(i) {
+  DATA.testimonios.splice(i,1); openEdTab('testimonios'); renderTestimonios();
+}
+
+// Precios helpers
+function addFeature(e,i) {
+  if(e.key==='Enter'){ e.preventDefault(); const v=e.target.value.trim(); if(v){ DATA.precios[i].features.push(v); e.target.value=''; openEdTab('precios'); renderPrecios(); } }
+}
+function removeFeature(i,j) {
+  DATA.precios[i].features.splice(j,1); openEdTab('precios'); renderPrecios();
+}
+
+function resetColors() {
+  DATA.colores = { primary:"#1a1a2e", secondary:"#16213e", accent:"#e8a838", accent2:"#c75f3e", warm:"#f5e6c8", light:"#fdfaf4" };
+  applyColors(); openEdTab('colores'); toast('Colores restaurados ✓');
+}
+
+function toast(msg) {
+  const el = document.getElementById('ed-toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ══════════════════════════════════════════════════════
+   DOWNLOAD — genera el HTML con datos actualizados
+   ══════════════════════════════════════════════════════ */
+function downloadSite() {
+  const html = document.documentElement.outerHTML
+    .replace(/<div id="editor-panel"[\s\S]*?<\/div>\n?(?=\n?<script)/, '')
+    .replace(/<button id="editor-toggle"[^>]*>.*?<\/button>/, '')
+    .replace(/<div id="ed-toast"[^>]*><\/div>/, '');
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'canta-cami-castro.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('✅ Descargando página actualizada...');
+}
+
+/* ══════════════════════════════════════════════════════
+   NAVBAR, SCROLL, FORM, ANIMATIONS
+   ══════════════════════════════════════════════════════ */
+function initNavbar() {
+  const nb = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY>60), { passive: true });
+}
+
+function initHamburger() {
+  const btn = document.getElementById('hamburger'), menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => { const o = menu.classList.toggle('open'); document.body.style.overflow = o?'hidden':''; });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); document.body.style.overflow = ''; }));
+}
+
+function initAnimations() {
+  const els = document.querySelectorAll('.anim');
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+
+function initForm() {
+  const f = document.getElementById('contactForm');
+  if(!f) return;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('fName').value.trim();
+    const em = document.getElementById('fEmail').value.trim();
+    if(!n||!em) return alert('Por favor completa nombre y email.');
+    const cl = document.getElementById('fClass').value;
+    const mg = document.getElementById('fMsg').value.trim();
+    const msg = `Hola! Soy ${n} (${em}).${cl?` Me interesa: ${cl}.`:''}${mg?' '+mg:''}`;
+    window.open(waURL(msg), '_blank');
+    f.innerHTML = '<div style="text-align:center;padding:2rem"><div style="font-size:3rem;margin-bottom:1rem">🎵</div><h3 style="color:var(--cp);margin-bottom:.5rem">¡Mensaje enviado!</h3><p>Te contactaremos muy pronto.</p></div>';
+  });
+}
+
+function initEditor() {
+  document.getElementById('editor-toggle').addEventListener('click', () => {
+    const p = document.getElementById('editor-panel');
+    const isOpen = p.classList.toggle('open');
+    if(isOpen) openEdTab(activeEdTab);
+  });
+  document.getElementById('edClose').addEventListener('click', () => document.getElementById('editor-panel').classList.remove('open'));
+  document.getElementById('edTabs').addEventListener('click', e => { if(e.target.dataset.tab) openEdTab(e.target.dataset.tab); });
+  document.getElementById('edDownload').addEventListener('click', downloadSite);
+}
+
+/* ══════════════════════════════════════════════════════
+   INIT
+   ══════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  initNavbar();
+  initHamburger();
+  initForm();
+  initEditor();
+  setTimeout(initAnimations, 150);
+});
+</script>
+</body>
+</html>
